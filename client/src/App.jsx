@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "./components/ui/button";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import Login from "./Pages/Login";
@@ -12,6 +12,8 @@ import {
   CardTitle,
 } from "./components/ui/card";
 import { Sparkles } from "lucide-react";
+import api from "../api";
+import GenerateContent from "./Pages/GenerateContent";
 
 function AuthScreen() {
   const navigete = useNavigate();
@@ -54,6 +56,33 @@ function AuthScreen() {
 
 function App() {
   const [user, setUser] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const result = await api.get("/api/auth/getuser");
+        setUser(result.data.user);
+        console.log(result);
+        setLoading(false);
+      } catch (error) {
+        console.log(error);
+        setUser(null);
+        setLoading(false);
+      }
+    };
+
+    checkAuth();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="size-8 animate-spin rounded-full border-2 border-muted border-t-blue-500" />
+      </div>
+    );
+  }
+
   return (
     <Routes>
       <Route
@@ -82,7 +111,19 @@ function App() {
       />
       <Route
         path="/dashboard"
-        element={user ? <Dashboard user={user} /> : <Navigate to="/" replace />}
+        element={
+          user ? <Dashboard onLogout={setUser} /> : <Navigate to="/" replace />
+        }
+      />
+      <Route
+        path="/generate"
+        element={
+          user ? (
+            <GenerateContent onLogout={setUser} />
+          ) : (
+            <Navigate to="/" replace />
+          )
+        }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
