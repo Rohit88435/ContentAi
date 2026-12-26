@@ -4,6 +4,7 @@ import { connectDb } from "./config/db.js";
 import authRoute from "./routes/authRoute.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import contentRoute from "./routes/contentRoute.js";
 dotenv.config();
 
 const app = express();
@@ -24,6 +25,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoute);
+app.use("/api/content", contentRoute);
 
 app.listen(port, () => {
   console.log("server started");

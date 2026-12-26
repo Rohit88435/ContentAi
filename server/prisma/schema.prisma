@@ -34,5 +34,5 @@ model GeneratedContent{
 enum ContentType{
   BLOG
   YOUTUBE_DESCRIPTION
-  SOCAL_CAPTION
+  SOCIAL_CAPTION
 }

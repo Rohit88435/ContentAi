@@ -63,7 +63,6 @@ function App() {
       try {
         const result = await api.get("/api/auth/getuser");
         setUser(result.data.user);
-        console.log(result);
         setLoading(false);
       } catch (error) {
         console.log(error);
